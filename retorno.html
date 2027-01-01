@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>Concluir no Radar</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#ffe3e6;color:#3a0711;font:18px/1.5 system-ui,sans-serif}main{max-width:520px;padding:24px}a{display:inline-block;background:#b3122e;color:#fff;padding:14px 24px;border-radius:10px;text-decoration:none;font-weight:600}</style></head>
+<body><main><h1>Falta um clique</h1><p id="t">O Mercado Livre autorizou o acesso. Com o Radar aberto neste computador, clique abaixo.</p><p><a id="a" hidden>Concluir no Radar</a></p><p>Se não abrir, copie o endereço desta página e cole no Radar, em Ajustes.</p></main>
+<script>
+const q=new URLSearchParams(location.search),a=document.getElementById('a');
+if(q.get('code')&&q.get('state')){a.href='http://127.0.0.1:47815/ml/retorno?'+new URLSearchParams({code:q.get('code'),state:q.get('state')});a.hidden=false}
+else document.getElementById('t').textContent='O acesso não foi autorizado. Volte ao Radar e clique em Entrar na minha conta de novo.';
+</script></body></html>
